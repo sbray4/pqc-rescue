@@ -32,6 +32,8 @@ module PqcRescue {
     instance timer
     instance comDriver
     instance cmdSeq
+    instance gpioDriver
+    instance heartbeatSender
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -126,6 +128,14 @@ module PqcRescue {
       # Command Sequencer
       cmdSeq.comCmdOut -> CdhCore.cmdDisp.seqCmdBuff
       CdhCore.cmdDisp.seqCmdStatus -> cmdSeq.cmdResponseIn
+    }
+
+    connections HeartbeatGpio {
+      heartbeatSender.gpioSet -> gpioDriver.gpioWrite
+    }
+
+    connections HeartbeatRateGroup {
+      rateGroup_1Hz.RateGroupMemberOut[6] -> heartbeatSender.run
     }
 
     connections PqcRescueDeployment {

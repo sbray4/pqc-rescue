@@ -49,6 +49,11 @@ module PqcRescue {
     stack size Default.STACK_SIZE \
     priority 40
 
+    instance heartbeatSender: PqcRescue.HeartbeatSender base id 0x10005000 \
+      queue size Default.QUEUE_SIZE \
+      stack size Default.STACK_SIZE \
+      priority 39
+
   # ----------------------------------------------------------------------
   # Queued component instances
   # ----------------------------------------------------------------------
@@ -67,5 +72,7 @@ module PqcRescue {
   instance timer: Svc.LinuxTimer base id 0x10013000
 
   instance comDriver: Drv.TcpServer base id 0x10014000
+
+  instance gpioDriver: Drv.LinuxGpioDriver base id 0x10015000
 
 }
