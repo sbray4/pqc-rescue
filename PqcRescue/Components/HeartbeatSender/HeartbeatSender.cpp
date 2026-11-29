@@ -20,7 +20,7 @@ HeartbeatSender ::~HeartbeatSender() {}
 // Handler implementations for typed input ports
 // ----------------------------------------------------------------------
 
-void HeartbeatSender ::TODO_handler(FwIndexType portNum, U32 context) {
+void HeartbeatSender ::run_handler(FwIndexType portNum, U32 context) {
     // TODO
 }
 

@@ -4,8 +4,8 @@ module PqcRescue {
 
         # One async command/port is required for active components
         # This should be overridden by the developers with a useful command/port
-        @ TODO
-        async input port TODO: Svc.Sched
+        @ Port receiving periodic calls from the rate group
+        async input port run: Svc.Sched
 
         ##############################################################################
         #### Uncomment the following examples to start customizing your component ####
@@ -14,8 +14,11 @@ module PqcRescue {
         # @ Example async command
         # async command COMMAND_NAME(param_name: U32)
 
-        # @ Example telemetry counter
-        # telemetry ExampleCounter: U64
+        @ Number of heartbeat transitions
+        telemetry HeartbeatTransitions: U64
+
+        @ Sends the heartbeat level to the Raspberry Pi GPIO driver
+        output port gpioSet: Drv.GpioWrite
 
         # @ Example event
         # event ExampleStateEvent(example_state: Fw.On) severity activity high id 0 format "State set to {}"

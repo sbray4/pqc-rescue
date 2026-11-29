@@ -29,12 +29,12 @@ class HeartbeatSender final : public HeartbeatSenderComponentBase {
     // Handler implementations for typed input ports
     // ----------------------------------------------------------------------
 
-    //! Handler implementation for TODO
+    //! Handler implementation for run
     //!
-    //! TODO
-    void TODO_handler(FwIndexType portNum,  //!< The port number
-                      U32 context           //!< The call order
-                      ) override;
+    //! Port receiving periodic calls from the rate group
+    void run_handler(FwIndexType portNum,  //!< The port number
+                     U32 context           //!< The call order
+                     ) override;
 };
 
 }  // namespace PqcRescue
