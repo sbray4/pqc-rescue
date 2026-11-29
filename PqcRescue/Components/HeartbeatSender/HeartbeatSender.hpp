@@ -35,6 +35,16 @@ class HeartbeatSender final : public HeartbeatSenderComponentBase {
     void run_handler(FwIndexType portNum,  //!< The port number
                      U32 context           //!< The call order
                      ) override;
+
+    // ----------------------------------------------------------------------
+    // Component state
+    // ----------------------------------------------------------------------
+
+    //! Current heartbeat output level
+    Fw::Logic m_level = Fw::Logic::LOW;
+
+    //! Number of heartbeat transitions
+    U64 m_transitions = 0;
 };
 
 }  // namespace PqcRescue
