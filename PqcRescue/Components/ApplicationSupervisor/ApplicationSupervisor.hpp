@@ -26,6 +26,18 @@ class ApplicationSupervisor final : public ApplicationSupervisorComponentBase {
 
   private:
     // ----------------------------------------------------------------------
+    // Handler implementations for typed input ports
+    // ----------------------------------------------------------------------
+
+    //! Handler implementation for run
+    //!
+    //! Periodically check the application
+    void run_handler(FwIndexType portNum,  //!< The port number
+                     U32 context           //!< The call order
+                     ) override;
+
+  private:
+    // ----------------------------------------------------------------------
     // Handler implementations for commands
     // ----------------------------------------------------------------------
 
@@ -35,6 +47,20 @@ class ApplicationSupervisor final : public ApplicationSupervisorComponentBase {
     void TODO_cmdHandler(FwOpcodeType opCode,  //!< The opcode
                          U32 cmdSeq            //!< The command sequence number
                          ) override;
+
+    //! Handler implementation for command START_APPLICATION
+    //!
+    //! Start the application
+    void START_APPLICATION_cmdHandler(FwOpcodeType opCode,  //!< The opcode
+                                      U32 cmdSeq            //!< The command sequence number
+                                      ) override;
+
+    //! Handler implementation for command STOP_APPLICATION
+    //!
+    //! Stop the application
+    void STOP_APPLICATION_cmdHandler(FwOpcodeType opCode,  //!< The opcode
+                                     U32 cmdSeq            //!< The command sequence number
+                                     ) override;
 };
 
 }  // namespace PqcRescue
