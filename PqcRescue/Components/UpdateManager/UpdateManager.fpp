@@ -14,8 +14,17 @@ module PqcRescue {
         # @ Example async command
         # async command COMMAND_NAME(param_name: U32)
 
+        @ Checks the application slots
+        async command CHECK_SLOTS
+
         # @ Example telemetry counter
         # telemetry ExampleCounter: U64
+
+        @ Whether slot A contains an application image
+        telemetry SlotAImagePresent: bool
+
+        @ Whether slot B contains an application image
+        telemetry SlotBImagePresent: bool
 
         # @ Example event
         # event ExampleStateEvent(example_state: Fw.On) severity activity high id 0 format "State set to {}"

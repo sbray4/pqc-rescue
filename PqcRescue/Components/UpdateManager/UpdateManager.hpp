@@ -35,6 +35,13 @@ class UpdateManager final : public UpdateManagerComponentBase {
     void TODO_cmdHandler(FwOpcodeType opCode,  //!< The opcode
                          U32 cmdSeq            //!< The command sequence number
                          ) override;
+
+    //! Handler implementation for command CHECK_SLOTS
+    //!
+    //! Checks the application slots
+    void CHECK_SLOTS_cmdHandler(FwOpcodeType opCode,  //!< The opcode
+                                U32 cmdSeq            //!< The command sequence number
+                                ) override;
 };
 
 }  // namespace PqcRescue
