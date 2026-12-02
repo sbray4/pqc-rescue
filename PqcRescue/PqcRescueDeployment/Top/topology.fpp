@@ -34,6 +34,7 @@ module PqcRescue {
     instance cmdSeq
     instance gpioDriver
     instance heartbeatSender
+    instance applicationSupervisor
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -136,6 +137,10 @@ module PqcRescue {
 
     connections HeartbeatRateGroup {
       rateGroup_1Hz.RateGroupMemberOut[6] -> heartbeatSender.run
+    }
+
+    connections ApplicationSupervision {
+      rateGroup_1Hz.RateGroupMemberOut[7] -> applicationSupervisor.run
     }
 
     connections PqcRescueDeployment {

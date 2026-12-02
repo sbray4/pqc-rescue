@@ -9,6 +9,8 @@
 
 #include "PqcRescue/Components/ApplicationSupervisor/ApplicationSupervisorComponentAc.hpp"
 
+#include <sys/types.h>
+
 namespace PqcRescue {
 
 class ApplicationSupervisor final : public ApplicationSupervisorComponentBase {
@@ -61,6 +63,10 @@ class ApplicationSupervisor final : public ApplicationSupervisorComponentBase {
     void STOP_APPLICATION_cmdHandler(FwOpcodeType opCode,  //!< The opcode
                                      U32 cmdSeq            //!< The command sequence number
                                      ) override;
+
+    // Process ID of the managed application.
+    // -1 means no application is running.
+    pid_t m_pid = -1;
 };
 
 }  // namespace PqcRescue

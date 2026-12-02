@@ -49,10 +49,15 @@ module PqcRescue {
     stack size Default.STACK_SIZE \
     priority 40
 
-    instance heartbeatSender: PqcRescue.HeartbeatSender base id 0x10005000 \
-      queue size Default.QUEUE_SIZE \
-      stack size Default.STACK_SIZE \
-      priority 39
+  instance heartbeatSender: PqcRescue.HeartbeatSender base id 0x10005000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 39
+
+  instance applicationSupervisor: PqcRescue.ApplicationSupervisor base id 0x10016000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 39
 
   # ----------------------------------------------------------------------
   # Queued component instances
