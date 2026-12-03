@@ -59,6 +59,11 @@ module PqcRescue {
     stack size Default.STACK_SIZE \
     priority 39
 
+  instance updateManager: PqcRescue.UpdateManager base id 0x10017000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 39
+
   # ----------------------------------------------------------------------
   # Queued component instances
   # ----------------------------------------------------------------------

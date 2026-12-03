@@ -35,6 +35,7 @@ module PqcRescue {
     instance gpioDriver
     instance heartbeatSender
     instance applicationSupervisor
+    instance updateManager
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers

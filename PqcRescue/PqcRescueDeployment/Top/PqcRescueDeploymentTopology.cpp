@@ -56,6 +56,11 @@ void configureTopology() {
     // PrmDb file name must be supplied by the using topology
     FileHandling::prmDb.configure("PrmDb.dat");
 
+    // Restrict file operations to the incoming directory
+    FileHandling::fileUplink.configure("/opt/rscl/incoming");
+    FileHandling::fileDownlink.configure("/opt/rscl/incoming");
+    FileHandling::fileManager.configure("/opt/rscl/incoming");
+
     Os::File::Status status =
     gpioDriver.open(
         "/dev/gpiochip0",
